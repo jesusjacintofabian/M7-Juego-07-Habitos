@@ -15,42 +15,43 @@ A) CÓMO JUGAR (6 audios)
    repetir con el botón del altavoz o la tecla R.
 --------------------------------------------------------------
 
-como_jugar_1  ->  El objetivo
-  "Eres el líder de un equipo universitario que debe terminar un
-   proyecto. Supera siete misiones, una por cada hábito de Stephen
-   Covey, tomando las decisiones más efectivas para tu equipo."
+como_jugar_1  ->  La historia
+  "El profesor Ramfis deja un proyecto final con 30 días de
+  plazo. Tú eres el líder del equipo de Carlos, Sofía, Diego y
+  Ana. Tus decisiones mostrarán qué hábitos de Covey dominas y
+  qué tipo de líder eres."
 
-como_jugar_2  ->  Las misiones
-  "En cada misión lees una situación y eliges una de cuatro
-   decisiones: con el ratón, con las flechas y ENTER, o con las
-   teclas del uno al cuatro. Cada decisión cambia tu liderazgo,
-   comunicación, empatía y productividad, y después verás la
-   lección del hábito."
+como_jugar_2  ->  Las situaciones
+  "Hay 7 misiones, una por hábito, con 3 situaciones cada una.
+  En cada situación eliges qué responder: con el ratón, con ↑ ↓
+  y ENTER, o con las teclas 1 a 3. Enseguida ves si fue efectiva
+  y por qué. Cada partida trae situaciones distintas."
 
-como_jugar_3  ->  El reloj de arena
-  "En las dificultades Líder y Líder Experto tienes un tiempo
-   límite. El reloj empieza cuando terminas de leer y, en los
-   últimos cinco segundos, escucharás un tic-tac. Si se acaba el
-   tiempo, el equipo pierde productividad."
+como_jugar_3  ->  Confianza del equipo
+  "Cada compañero tiene una cuenta bancaria emocional. Las
+  decisiones efectivas son depósitos de confianza y las malas,
+  retiros. Bajo cada personaje ves cómo va tu relación con él."
 
-como_jugar_4  ->  Cartas de evento
-  "Después de cada misión volteas una carta al azar: bonificación,
-   penalización o Reto Relámpago. En el reto eliges cuánto
-   arriesgar antes de ver la pregunta: fácil, medio o difícil."
+como_jugar_4  ->  Imprevistos y retos
+  "Después de algunas misiones pasa algo inesperado. Lo que
+  decidiste al inicio puede ayudarte o complicarte. Luego eliges
+  cómo responder. En las misiones 1 y 3 hay un mini-reto para
+  practicar el hábito."
 
-como_jugar_5  ->  Puntos, rachas e insignias
-  "Las decisiones efectivas seguidas forman una racha con bono de
-   puntos. Cada cien puntos subes de nivel y hay diez insignias por
-   descubrir."
+como_jugar_5  ->  Hábitos y madurez
+  "Cada decisión efectiva es una estrella. Con 2 de 3 dominas el
+  hábito y ganas su medalla. Si dominas los hábitos 1 a 3 logras
+  la victoria privada (Independiente) y con los hábitos 4 a 6,
+  la victoria pública (Interdependiente)."
 
 como_jugar_6  ->  Cómo se gana
-  "Cumples la misión si terminas con doscientos cincuenta puntos o
-   más y un promedio de habilidades de sesenta o más. En
-   multijugador gana quien tenga más puntos, y si hay empate se
-   define con una muerte súbita."
+  "Cumples la misión si dominas al menos cinco de los siete
+  hábitos. Al final descubres tu estilo de líder y, si juegan 3
+  o 4, se forma el grupo con roles: líder, sublíder, coordinador
+  y comunicador. En Líder y Líder Experto hay reloj de arena."
 
 --------------------------------------------------------------
-B) MAPA DE MISIONES (7 audios)
+B) MAPA «EL CAMINO DEL LÍDER» (7 audios)
    Suenan al pasar el cursor sobre cada misión.
 --------------------------------------------------------------
 

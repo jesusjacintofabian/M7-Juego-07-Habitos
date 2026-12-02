@@ -278,6 +278,21 @@ class Audio:
         if self.ok and nombre in self.sonidos:
             self.sonidos[nombre].play()
 
+    def ajustar_volumenes(self, musica=7, efectos=7, voz=10):
+        """Niveles de 0 a 10 elegidos en la pantalla de Opciones."""
+        self.VOLUMEN_MUSICA = 0.5 * musica / 10
+        self.VOLUMEN_MUSICA_CON_VOZ = self.VOLUMEN_MUSICA * 0.23
+        self.VOLUMEN_EFECTOS = efectos / 10
+        self.VOLUMEN_VOZ = voz / 10
+        if not self.ok:
+            return
+        for snd in self.sonidos.values():
+            snd.set_volume(self.VOLUMEN_EFECTOS)
+        for snd in self.voces.values():
+            if snd is not None:
+                snd.set_volume(self.VOLUMEN_VOZ)
+        self.pg.mixer.music.set_volume(self.VOLUMEN_MUSICA_CON_VOZ if self.voz_actual else self.VOLUMEN_MUSICA)
+
     # -------- Voz del autor (archivos opcionales en la carpeta "voz") --------
 
     def _cargar_voz(self, nombre):

@@ -1,5 +1,5 @@
 ==============================================================
-  M7: EL DESAFÍO DEL EQUIPO  -  Versión 4.0
+  M7: EL DESAFÍO DEL EQUIPO  -  Versión 6.0
   Guía de instalación y uso en Ubuntu 26.04 LTS
   Autor: Jesús Jacinto Fabián  ·  Sistemas Colaborativos (UTP)
 ==============================================================
@@ -17,13 +17,13 @@
 --------------------------------------------------------------
 2. DESCOMPRIMIR EL JUEGO
 --------------------------------------------------------------
-  1) Copia el archivo M7.zip a tu carpeta personal.
+  1) Copia el archivo Mision7.zip a tu carpeta personal.
   2) Clic derecho sobre el archivo > "Extraer aquí".
-     Se crea la carpeta "M7".
+     Se crea la carpeta "Mision7".
 
   O desde la terminal:
       cd ~
-      unzip M7.zip
+      unzip Mision7.zip
 
 --------------------------------------------------------------
 3. INSTALACIÓN (solo la primera vez)
@@ -31,7 +31,7 @@
   OPCIÓN A - Automática (recomendada)
   Abre una terminal (Ctrl + Alt + T) y escribe:
 
-      cd ~/M7
+      cd ~/Mision7
       ./instalar.sh
 
   El script instala Pygame (te pedirá tu contraseña) y crea un
@@ -46,13 +46,13 @@
   por eso se usa un entorno virtual dentro de la carpeta del juego:
 
       sudo apt install python3-venv python3-pip
-      cd ~/M7
+      cd ~/Mision7
       python3 -m venv venv
       source venv/bin/activate
       pip install pygame
 
   Con esta opción, cada vez que quieras jugar primero escribe:
-      cd ~/M7
+      cd ~/Mision7
       source venv/bin/activate
 
   Para comprobar que Pygame quedó instalado:
@@ -65,7 +65,7 @@
   - Desde el menú de aplicaciones: busca "M7"
     (si usaste ./instalar.sh).
   - Desde la terminal:
-        cd ~/M7
+        cd ~/Mision7
         ./jugar.sh
     o también:
         python3 mision7_gui.py
@@ -73,44 +73,69 @@
   La primera vez el juego revisa la carpeta "sonidos" y, si falta
   algún archivo, lo vuelve a crear (tarda unos 3 segundos).
 
-  Versión de respaldo sin interfaz gráfica (no necesita Pygame):
-        python3 mision7_terminal.py
 
 --------------------------------------------------------------
 5. CONTROLES
 --------------------------------------------------------------
-  Ratón ............ clic en botones, opciones y cartas
-  ↑ ↓ / ← → ........ moverte entre opciones
+  Ratón ............ clic en botones, opciones y tarjetas
+  ↑ ↓ / ← → ........ moverte entre opciones y tarjetas
   ENTER o ESPACIO .. elegir / continuar
-  Teclas 1 a 4 ..... atajo para elegir una opción
+  Teclas 1 a 3 ..... atajo para elegir una decisión (1 a 4 en los mini-retos)
   ESPACIO o clic ... leer el diálogo más rápido
   ESC o P .......... pausar la partida
   F11 .............. pantalla completa (o el botón de arriba a la derecha)
   Botón de nota .... activar o silenciar la música
 
   El volumen general se controla con el volumen de tu computadora.
+  En el menú > Opciones puedes ajustar por separado la música, los
+  efectos y la voz, la velocidad del texto, los subtítulos y el
+  tutorial de la primera situación.
   La ventana se puede agrandar: el juego se ajusta solo.
+
+  CÓMO SE JUEGA (resumen)
+  El profesor Ramfis deja un proyecto a 30 días y tú lideras al
+  equipo de Carlos, Sofía, Diego y Ana. Hay 7 misiones (una por
+  hábito de Covey) con 3 situaciones cada una, elegidas de un
+  banco de 5 por hábito: cada partida es distinta.
+  - Cada decisión efectiva es una estrella del hábito; con 2 de 3
+    lo dominas y ganas su medalla.
+  - Cuenta bancaria emocional: cada compañero tiene su nivel de
+    confianza contigo; cada decisión es un depósito o un retiro.
+  - Imprevistos (días 10, 19 y 24): primero ves la consecuencia de
+    lo que decidiste antes y luego eliges cómo responder.
+  - Mini-retos al final de las misiones 1 y 3 (círculo de
+    influencia y cuadrantes del tiempo).
+  - Madurez de Covey: Dependiente -> Independiente (victoria
+    privada, hábitos 1 a 3) -> Interdependiente (victoria pública,
+    hábitos 4 a 6).
+  - Cumples la misión si dominas al menos 5 de los 7 hábitos.
+  - 1 o 2 jugadores: cada uno recibe su estilo de líder
+    (visionario, organizador, conciliador o integrador).
+  - 3 o 4 jugadores: además se forma el grupo con los jugadores
+    reales: líder, sublíder, coordinador y comunicador (con 3, la
+    tercera persona combina coordinador y comunicador).
 
 --------------------------------------------------------------
 6. ARCHIVOS DEL JUEGO
 --------------------------------------------------------------
   mision7_gui.py ....... programa principal (interfaz gráfica)
-  contenido.py ......... misiones, preguntas, cartas e insignias
-  logica.py ............ reglas: puntaje, cartas, victoria, récords
+  contenido.py ......... misiones, situaciones, estilos, roles e insignias
+  logica.py ............ reglas: puntos, hábitos, estilos, roles, récords
   graficos.py .......... dibujo de personajes, reloj de arena,
                          botones e íconos
   audio.py ............. creación de la música y los sonidos
   sonidos/ ............. música y efectos (.wav) generados por audio.py
   voz/ ................. aquí van tus grabaciones de voz (ver voz/LEEME_VOZ.txt)
-  mision7_terminal.py .. versión 3.0 de respaldo (terminal)
   icono.png ............ ícono del juego
   instalar.sh / jugar.sh scripts de instalación y de inicio
-  records_mision7.json . se crea solo al terminar la primera partida
+  records_mision7.json . tabla de récords (se crea sola)
+  medallas_m7.json ..... álbum de medallas desbloqueadas (se crea solo)
+  opciones_m7.json ..... tus ajustes de Opciones (se crea solo)
 
-  Para agregar misiones o preguntas solo se edita contenido.py.
+  Para agregar situaciones o cambiar textos solo se edita contenido.py.
 
   Voz del autor: en "Cómo jugar" cada página reproduce su
-  grabación (tecla R para repetir) y en "Mapa de misiones" suena
+  grabación (tecla R para repetir) y en "Mapa" (El camino del líder) suena
   al pasar el cursor sobre cada misión. Los nombres de archivo y
   los textos sugeridos están en voz/LEEME_VOZ.txt.
 
@@ -149,6 +174,9 @@
         SUPR) y confirma con "Sí, borrar".
      -> Desde la terminal: borra el archivo records_mision7.json.
 
+  Quiero empezar el álbum de medallas desde cero
+     -> Borra el archivo medallas_m7.json.
+
 --------------------------------------------------------------
 8. ORIGEN DE LA MÚSICA, LOS SONIDOS Y LAS IMÁGENES
 --------------------------------------------------------------
@@ -156,7 +184,7 @@
     sintetizados con código en audio.py (ondas senoidales,
     triangulares y ruido filtrado) usando solo la librería
     estándar de Python. No se usó ningún audio de terceros.
-  - Personajes, íconos, cartas y reloj de arena: dibujados con
+  - Personajes, escenarios, íconos, medallas y reloj de arena: dibujados con
     código en graficos.py usando las funciones de dibujo de
     Pygame. No se usaron imágenes de terceros.
   - Tipografía: DejaVu Sans (licencia libre), incluida en Ubuntu.

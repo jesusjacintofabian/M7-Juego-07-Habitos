@@ -383,9 +383,119 @@ def icono(surf, tipo, centro, tam, color):
         for k in ondas:
             pygame.draw.arc(surf, color, (cx - s * k, cy - s * k, s * k * 2, s * k * 2),
                             -math.pi / 3, math.pi / 3, g)
+    elif tipo == "cohete":
+        pygame.draw.ellipse(surf, color, (cx - s * 0.32, cy - s, s * 0.64, s * 1.6))
+        pygame.draw.polygon(surf, color, [(cx - s * 0.32, cy + s * 0.1), (cx - s * 0.7, cy + s * 0.75), (cx - s * 0.25, cy + s * 0.55)])
+        pygame.draw.polygon(surf, color, [(cx + s * 0.32, cy + s * 0.1), (cx + s * 0.7, cy + s * 0.75), (cx + s * 0.25, cy + s * 0.55)])
+        pygame.draw.circle(surf, aclarar(color, 0.75), (int(cx), int(cy - s * 0.3)), max(2, int(s * 0.17)))
+        pygame.draw.polygon(surf, ACENTO, [(cx - s * 0.18, cy + s * 0.62), (cx + s * 0.18, cy + s * 0.62), (cx, cy + s)])
+    elif tipo == "balanza":
+        pygame.draw.line(surf, color, (cx, cy - s * 0.8), (cx, cy + s * 0.7), g)
+        pygame.draw.line(surf, color, (cx - s * 0.8, cy - s * 0.5), (cx + s * 0.8, cy - s * 0.5), g)
+        pygame.draw.rect(surf, color, (cx - s * 0.45, cy + s * 0.65, s * 0.9, s * 0.2), border_radius=2)
+        for k in (-1, 1):
+            x = cx + k * s * 0.7
+            pygame.draw.line(surf, color, (x, cy - s * 0.5), (x - s * 0.25, cy + s * 0.1), max(1, g - 1))
+            pygame.draw.line(surf, color, (x, cy - s * 0.5), (x + s * 0.25, cy + s * 0.1), max(1, g - 1))
+            pygame.draw.arc(surf, color, (x - s * 0.32, cy - s * 0.15, s * 0.64, s * 0.5), math.pi, 2 * math.pi, g)
+    elif tipo == "oreja":
+        pygame.draw.arc(surf, color, (cx - s * 0.6, cy - s * 0.95, s * 1.2, s * 1.4), -math.pi * 0.25, math.pi * 1.05, g + 1)
+        pygame.draw.line(surf, color, (cx - s * 0.58, cy - s * 0.15), (cx - s * 0.1, cy + s * 0.75), g + 1)
+        pygame.draw.line(surf, color, (cx + s * 0.43, cy + s * 0.2), (cx - s * 0.1, cy + s * 0.75), g + 1)
+        pygame.draw.arc(surf, color, (cx - s * 0.25, cy - s * 0.5, s * 0.55, s * 0.7), 0, math.pi * 1.1, max(2, g - 1))
+    elif tipo == "engranajes":
+        for (dx, dy, r) in ((-0.3, -0.25, 0.48), (0.42, 0.35, 0.36)):
+            x0, y0, rr = cx + dx * s, cy + dy * s, r * s
+            dientes = 8
+            pts = []
+            for i in range(dientes * 2):
+                a = i * math.pi / dientes
+                rad = rr if i % 2 == 0 else rr * 0.75
+                pts.append((x0 + rad * math.cos(a), y0 + rad * math.sin(a)))
+            pygame.draw.polygon(surf, color, pts)
+            pygame.draw.circle(surf, aclarar(color, 0.8), (int(x0), int(y0)), max(2, int(rr * 0.35)))
+    elif tipo == "bateria":
+        pygame.draw.rect(surf, color, (cx - s * 0.75, cy - s * 0.45, s * 1.4, s * 0.9), g, border_radius=3)
+        pygame.draw.rect(surf, color, (cx + s * 0.65, cy - s * 0.2, s * 0.18, s * 0.4))
+        for k in range(3):
+            pygame.draw.rect(surf, color, (cx - s * 0.6 + k * s * 0.42, cy - s * 0.3, s * 0.32, s * 0.6))
+    elif tipo == "brujula":
+        pygame.draw.circle(surf, color, (int(cx), int(cy)), int(s * 0.95), g)
+        pygame.draw.polygon(surf, color, [(cx, cy - s * 0.75), (cx + s * 0.22, cy), (cx, cy + s * 0.75), (cx - s * 0.22, cy)])
+        pygame.draw.polygon(surf, aclarar(color, 0.6), [(cx, cy + s * 0.05), (cx + s * 0.22, cy), (cx, cy + s * 0.75),
+                                                        (cx - s * 0.22, cy)])
+        pygame.draw.circle(surf, color, (int(cx), int(cy)), max(2, g))
+    elif tipo == "calendario":
+        pygame.draw.rect(surf, color, (cx - s * 0.85, cy - s * 0.65, s * 1.7, s * 1.5), g, border_radius=4)
+        pygame.draw.rect(surf, color, (cx - s * 0.85, cy - s * 0.65, s * 1.7, s * 0.4), border_top_left_radius=4,
+                         border_top_right_radius=4)
+        for k in (-1, 1):
+            pygame.draw.line(surf, color, (cx + k * s * 0.45, cy - s * 0.9), (cx + k * s * 0.45, cy - s * 0.5), g)
+        pygame.draw.lines(surf, color, False, [(cx - s * 0.4, cy + s * 0.25), (cx - s * 0.1, cy + s * 0.55),
+                                               (cx + s * 0.45, cy - s * 0.05)], g + 1)
+    elif tipo == "puente":
+        pygame.draw.arc(surf, color, (cx - s * 0.9, cy - s * 0.55, s * 1.8, s * 1.4), 0, math.pi, g + 1)
+        pygame.draw.line(surf, color, (cx - s, cy + s * 0.15), (cx + s, cy + s * 0.15), g + 1)
+        for k in (-0.55, -0.2, 0.2, 0.55):
+            alto = s * 0.5 * math.sqrt(max(0, 1 - (k / 0.9) ** 2))
+            pygame.draw.line(surf, color, (cx + k * s, cy + s * 0.15), (cx + k * s, cy + s * 0.15 - alto), max(1, g - 1))
+        pygame.draw.circle(surf, color, (int(cx - s * 0.85), int(cy + s * 0.55)), int(s * 0.2))
+        pygame.draw.circle(surf, color, (int(cx + s * 0.85), int(cy + s * 0.55)), int(s * 0.2))
+    elif tipo == "rompecabezas":
+        pygame.draw.rect(surf, color, (cx - s * 0.75, cy - s * 0.55, s * 1.2, s * 1.2), border_radius=3)
+        pygame.draw.circle(surf, color, (int(cx + s * 0.6), int(cy + s * 0.05)), int(s * 0.27))
+        pygame.draw.circle(surf, color, (int(cx - s * 0.15), int(cy - s * 0.6)), int(s * 0.27))
+        pygame.draw.circle(surf, aclarar(color, 0.85), (int(cx - s * 0.15), int(cy + s * 0.68)), int(s * 0.25))
+    elif tipo == "bandera":
+        pygame.draw.line(surf, color, (cx - s * 0.6, cy - s * 0.9), (cx - s * 0.6, cy + s * 0.95), g + 1)
+        pygame.draw.polygon(surf, color, [(cx - s * 0.55, cy - s * 0.85), (cx + s * 0.85, cy - s * 0.55),
+                                          (cx - s * 0.55, cy - s * 0.1)])
+        estrella(surf, (cx - s * 0.1, cy - s * 0.47), s * 0.16, aclarar(color, 0.75))
+    elif tipo == "escudo_check":
+        pts = [(cx - s * 0.75, cy - s * 0.8), (cx + s * 0.75, cy - s * 0.8), (cx + s * 0.75, cy + s * 0.05),
+               (cx, cy + s * 0.9), (cx - s * 0.75, cy + s * 0.05)]
+        pygame.draw.polygon(surf, color, pts, g + 1)
+        pygame.draw.lines(surf, color, False, [(cx - s * 0.35, cy - s * 0.05), (cx - s * 0.05, cy + s * 0.28),
+                                               (cx + s * 0.4, cy - s * 0.35)], g + 1)
+    elif tipo == "portapapeles":
+        pygame.draw.rect(surf, color, (cx - s * 0.7, cy - s * 0.75, s * 1.4, s * 1.7), g, border_radius=4)
+        pygame.draw.rect(surf, color, (cx - s * 0.3, cy - s * 0.95, s * 0.6, s * 0.35), border_radius=3)
+        for k in range(3):
+            y = cy - s * 0.25 + k * s * 0.38
+            pygame.draw.circle(surf, color, (int(cx - s * 0.38), int(y)), max(2, g))
+            pygame.draw.line(surf, color, (cx - s * 0.18, y), (cx + s * 0.45, y), g)
+    elif tipo == "megafono":
+        pygame.draw.polygon(surf, color, [(cx - s * 0.75, cy - s * 0.25), (cx + s * 0.5, cy - s * 0.8),
+                                          (cx + s * 0.5, cy + s * 0.8), (cx - s * 0.75, cy + s * 0.25)])
+        pygame.draw.rect(surf, color, (cx - s * 0.95, cy - s * 0.25, s * 0.25, s * 0.5), border_radius=2)
+        pygame.draw.line(surf, color, (cx - s * 0.5, cy + s * 0.25), (cx - s * 0.35, cy + s * 0.8), g + 1)
+        for k in (0.5, 0.8):
+            pygame.draw.arc(surf, color, (cx + s * 0.5 - s * k * 0.5, cy - s * k * 0.6, s * k, s * k * 1.2),
+                            -math.pi / 3, math.pi / 3, max(1, g - 1))
     elif tipo == "objetivo":
         for k in (1.0, 0.62, 0.25):
             pygame.draw.circle(surf, color, (int(cx), int(cy)), int(s * k), g if k < 1 else g)
+    elif tipo == "llave":
+        pygame.draw.circle(surf, color, (int(cx - s * 0.45), int(cy)), int(s * 0.42), g + 1)
+        pygame.draw.line(surf, color, (cx - s * 0.05, cy), (cx + s * 0.9, cy), g + 1)
+        for x in (0.5, 0.78):
+            pygame.draw.line(surf, color, (cx + s * x, cy), (cx + s * x, cy + s * 0.35), g + 1)
+    elif tipo == "anillos":
+        for k in (-1, 1):
+            pygame.draw.circle(surf, color, (int(cx + k * s * 0.32), int(cy)), int(s * 0.55), g + 1)
+    elif tipo == "corazon":
+        corazon(surf, centro, tam, color)
+    elif tipo == "persona":
+        pygame.draw.circle(surf, color, (int(cx), int(cy - s * 0.4)), int(s * 0.38))
+        pygame.draw.ellipse(surf, color, (cx - s * 0.75, cy + s * 0.05, s * 1.5, s * 1.1))
+    elif tipo == "engrane_opciones":
+        pygame.draw.circle(surf, color, (int(cx), int(cy)), int(s * 0.62), g + 2)
+        for k in range(8):
+            a = k * math.pi / 4
+            pygame.draw.line(surf, color, (cx + math.cos(a) * s * 0.6, cy + math.sin(a) * s * 0.6),
+                             (cx + math.cos(a) * s * 0.95, cy + math.sin(a) * s * 0.95), g + 2)
+    elif tipo == "regular":
+        pygame.draw.line(surf, color, (cx - s * 0.6, cy), (cx + s * 0.6, cy), g + 2)
 
 
 # ------------------------------------------------------------
@@ -428,7 +538,9 @@ class Boton:
         if not self.visible:
             return
         r = self.rect.move(0, -int(2 * self.hover))
-        if self.estilo == "opcion":
+        if self.estilo in ("opcion", "dialogo"):
+            if self.estilo == "dialogo":
+                self._cola(surf, r)
             self._dibujar_opcion(surf, r, t)
             return
         if self.estilo == "solido":
@@ -472,8 +584,18 @@ class Boton:
             desliz = int(3 * self.hover + (2 * math.sin(t * 5) if self.pulso else 0))
             flecha(surf, (x + tam_i // 2 + desliz, r.centery), tam_i, color_icono, "der")
 
-    def _dibujar_opcion(self, surf, r, t):
+    def _cola(self, surf, r):
+        """Pequeña cola a la izquierda: la opción es algo que dice el jugador."""
         colores = {"correcta": EXITO, "incorrecta": PELIGRO, "elegida": PRIMARIO}
+        borde = colores.get(self.marca, mezcla(LINEA, self.color, self.hover))
+        cy = r.centery
+        pts = [(r.x + 4, cy - 11), (r.x - 15, cy + 2), (r.x + 4, cy + 11)]
+        relleno = aclarar(borde, 0.88) if self.marca else mezcla(PANEL, aclarar(self.color, 0.9), self.hover)
+        pygame.draw.polygon(surf, relleno, pts)
+        pygame.draw.lines(surf, borde, False, pts, 2)
+
+    def _dibujar_opcion(self, surf, r, t):
+        colores = {"correcta": EXITO, "incorrecta": PELIGRO, "elegida": PRIMARIO, "regular": ADVERTENCIA}
         acento = colores.get(self.marca, self.color)
         fondo_c = PANEL if self.activo or self.marca else (244, 246, 250)
         if self.marca:
@@ -494,6 +616,8 @@ class Boton:
             icono(surf, "check", (cx, cy), 20, BLANCO)
         elif self.marca == "incorrecta":
             icono(surf, "x", (cx, cy), 18, BLANCO)
+        elif self.marca == "regular":
+            icono(surf, "regular", (cx, cy), 18, BLANCO)
         elif self.numero is not None:
             texto(surf, str(self.numero), (cx, cy), 20, BLANCO, True, "center")
         # texto en varias líneas
@@ -572,6 +696,78 @@ class Navegador:
 # Personajes (estilo plano semiprofesional)
 # ------------------------------------------------------------
 
+def medalla(surf, centro, tam, estilo, bloqueada=False):
+    """Medalla con diseño propio: estilo = (dibujo, color, forma)."""
+    dibujo, color, forma = estilo
+    cx, cy = centro
+    s = tam / 2
+    if bloqueada:
+        color = (170, 176, 188)
+    oscuro = oscurecer(color, 0.3)
+    claro = aclarar(color, 0.82)
+    # cintas
+    for k in (-1, 1):
+        pygame.draw.polygon(surf, oscuro if k < 0 else oscurecer(color, 0.15),
+                            [(cx + k * s * 0.15, cy - s * 0.95), (cx + k * s * 0.6, cy - s * 0.95),
+                             (cx + k * s * 0.35, cy - s * 0.2), (cx + k * s * 0.02, cy - s * 0.2)])
+    my = cy + s * 0.22
+    r = s * 0.68
+    def poligono(n, radio, giro=-math.pi / 2):
+        return [(cx + radio * math.cos(giro + i * 2 * math.pi / n), my + radio * math.sin(giro + i * 2 * math.pi / n))
+                for i in range(n)]
+    if forma == "escudo":
+        borde = [(cx - r, my - r * 0.8), (cx + r, my - r * 0.8), (cx + r, my + r * 0.1), (cx, my + r * 1.05),
+                 (cx - r, my + r * 0.1)]
+        interior = [(cx + (x - cx) * 0.78, my + (y - my) * 0.78) for x, y in borde]
+        pygame.draw.polygon(surf, color, borde)
+        pygame.draw.polygon(surf, claro, interior)
+    elif forma == "hexagono":
+        pygame.draw.polygon(surf, color, poligono(6, r * 1.05, 0))
+        pygame.draw.polygon(surf, claro, poligono(6, r * 0.8, 0))
+    elif forma == "estrella":
+        estrella(surf, (cx, my), r * 1.25, color, 8, 0.78)
+        pygame.draw.circle(surf, claro, (int(cx), int(my)), int(r * 0.72))
+    else:
+        pygame.draw.circle(surf, color, (int(cx), int(my)), int(r))
+        pygame.draw.circle(surf, claro, (int(cx), int(my)), int(r * 0.78))
+    icono(surf, dibujo, (cx, my), r * 1.0, oscurecer(color, 0.12) if not bloqueada else (140, 146, 158))
+    if bloqueada:
+        pygame.draw.circle(surf, (120, 126, 140), (int(cx + r * 0.62), int(my + r * 0.62)), max(4, int(r * 0.34)))
+        icono(surf, "candado", (cx + r * 0.62, my + r * 0.6), r * 0.42, BLANCO)
+
+
+def emblema(surf, centro, tam, datos, forma="rombo", estrellas=0):
+    """Emblema de estilo de líder (rombo) o de rol de grupo (blasón con estrellas).
+    datos = (dibujo, color). Es distinto a las medallas de las insignias."""
+    dibujo, color = datos
+    cx, cy = centro
+    s = tam / 2
+    claro = aclarar(color, 0.85)
+    if forma == "rombo":
+        borde = [(cx, cy - s), (cx + s, cy), (cx, cy + s), (cx - s, cy)]
+        interior = [(cx, cy - s * 0.78), (cx + s * 0.78, cy), (cx, cy + s * 0.78), (cx - s * 0.78, cy)]
+        pygame.draw.polygon(surf, oscurecer(color, 0.25), [(x, y + s * 0.06) for x, y in borde])
+        pygame.draw.polygon(surf, color, borde)
+        pygame.draw.polygon(surf, claro, interior)
+        for k in range(4):
+            a = k * math.pi / 2
+            pygame.draw.circle(surf, aclarar(color, 0.5), (int(cx + math.cos(a) * s * 0.9), int(cy + math.sin(a) * s * 0.9)),
+                               max(2, int(s * 0.05)))
+        icono(surf, dibujo, (cx, cy), s * 0.85, oscurecer(color, 0.1))
+    else:  # blasón
+        top = cy - s * 0.75
+        pts = [(cx - s * 0.8, top), (cx + s * 0.8, top), (cx + s * 0.8, cy + s * 0.15), (cx, cy + s * 0.95),
+               (cx - s * 0.8, cy + s * 0.15)]
+        pygame.draw.polygon(surf, oscurecer(color, 0.25), [(x, y + s * 0.06) for x, y in pts])
+        pygame.draw.polygon(surf, color, pts)
+        inner = [(cx + (x - cx) * 0.8, cy - s * 0.02 + (y - cy) * 0.8) for x, y in pts]
+        pygame.draw.polygon(surf, claro, inner)
+        icono(surf, dibujo, (cx, cy + s * 0.02), s * 0.8, oscurecer(color, 0.1))
+        for k in range(estrellas):
+            x = cx + (k - (estrellas - 1) / 2) * s * 0.42
+            estrella(surf, (x, top - s * 0.22), s * 0.18, ACENTO)
+
+
 def personaje(surf, cx, base, esc, datos, expr="neutral", t=0.0, hablando=False):
     piel = datos["piel"]
     pelo = datos["pelo"]
@@ -604,7 +800,19 @@ def personaje(surf, cx, base, esc, datos, expr="neutral", t=0.0, hablando=False)
     pygame.draw.rect(surf, piel_os, cuello, border_radius=int(E(8)))
     tipo = datos.get("tipo_ropa", "camiseta")
     top = torso.top
-    if tipo == "blazer":
+    if tipo == "traje":      # camisa blanca, corbata roja, solapas y pin dorado
+        pygame.draw.polygon(surf, (246, 247, 250), [(cx - E(22), top + E(2)), (cx, top + E(46)),
+                                                    (cx + E(22), top + E(2))])
+        rojo = (168, 34, 44)
+        pygame.draw.polygon(surf, rojo, [(cx - E(6), top + E(6)), (cx + E(6), top + E(6)),
+                                         (cx + E(4), top + E(13)), (cx - E(4), top + E(13))])
+        pygame.draw.polygon(surf, rojo, [(cx - E(4), top + E(13)), (cx + E(4), top + E(13)), (cx + E(7), top + E(38)),
+                                         (cx, top + E(47)), (cx - E(7), top + E(38))])
+        sol = oscurecer(ropa, 0.25)
+        pygame.draw.polygon(surf, sol, [(cx - E(24), top + E(2)), (cx - E(6), top + E(48)), (cx - E(33), top + E(30))])
+        pygame.draw.polygon(surf, sol, [(cx + E(24), top + E(2)), (cx + E(6), top + E(48)), (cx + E(33), top + E(30))])
+        pygame.draw.circle(surf, (226, 184, 64), (int(cx + E(31)), int(top + E(36))), max(2, int(E(3.5))))
+    elif tipo == "blazer":
         pygame.draw.polygon(surf, (245, 247, 250), [(cx - E(20), top + E(4)), (cx, top + E(40)),
                                                     (cx + E(20), top + E(4))])
         pygame.draw.polygon(surf, oscurecer(ropa, 0.25), [(cx - E(24), top + E(3)), (cx - E(4), top + E(42)),
@@ -644,12 +852,20 @@ def personaje(surf, cx, base, esc, datos, expr="neutral", t=0.0, hablando=False)
                                             int(hy - hh * 0.08 + math.sin(a) * hh * 0.5)), int(E(15)))
     pygame.draw.ellipse(surf, pelo, (hx - hw / 2 - E(3), hy - hh / 2 - E(5), hw + E(6), hh * 0.6))
     frente = (hx - hw * 0.42, hy - hh * 0.17, hw * 0.84, hh * 0.65)
-    if estilo == "corto":
+    if estilo in ("corto", "raya"):
         frente = (hx - hw * 0.43, hy - hh * 0.2, hw * 0.86, hh * 0.68)
     pygame.draw.ellipse(surf, piel, frente)
     if estilo == "corto":    # pequeño flequillo lateral
         pygame.draw.polygon(surf, pelo, [(hx - hw * 0.40, hy - hh * 0.14), (hx + hw * 0.18, hy - hh * 0.27),
                                          (hx - hw * 0.12, hy - hh * 0.09)])
+    if estilo == "raya":     # peinado hacia un lado con raya marcada
+        pygame.draw.polygon(surf, pelo, [(hx - hw * 0.22, hy - hh * 0.30), (hx + hw * 0.46, hy - hh * 0.22),
+                                         (hx + hw * 0.44, hy - hh * 0.10), (hx + hw * 0.05, hy - hh * 0.17)])
+        pygame.draw.line(surf, aclarar(pelo, 0.35), (hx - hw * 0.22, hy - hh * 0.30),
+                         (hx - hw * 0.26, hy - hh * 0.46), max(1, int(E(2))))
+    if datos.get("canas"):   # canas en las sienes
+        for k in (-1, 1):
+            pygame.draw.ellipse(surf, (156, 156, 162), (hx + k * hw * 0.44 - E(6), hy - hh * 0.22, E(12), hh * 0.22))
     if estilo == "largo":    # mechones que caen a los lados
         for k in (-1, 1):
             pygame.draw.ellipse(surf, pelo, (hx + k * hw * 0.47 - E(7), hy - hh * 0.25, E(14), hh * 0.5))
@@ -793,3 +1009,188 @@ class Confeti:
         for x, y, _, _, c, s, rot, _ in self.p:
             w = max(1, abs(math.cos(rot)) * s)
             pygame.draw.rect(surf, c, (x - w / 2, y - s / 3, w, s * 0.66))
+
+
+# ------------------------------------------------------------
+# Escenarios de las situaciones (versión 6.0)
+# Se dibujan una vez y se guardan en caché.
+# ------------------------------------------------------------
+
+def _libros(s, x, y, w, h, rnd):
+    colores = [(196, 78, 110), (46, 120, 190), (60, 140, 96), (228, 146, 44), (124, 86, 214), (90, 98, 120)]
+    xx = x
+    while xx < x + w - 8:
+        bw = rnd.randint(9, 16)
+        bh = rnd.randint(int(h * 0.65), h)
+        pygame.draw.rect(s, rnd.choice(colores), (xx, y + h - bh, bw, bh), border_radius=2)
+        xx += bw + 2
+
+
+def _dibujar_lugar(nombre, w, h):
+    s = pygame.Surface((w, h))
+    rnd = random.Random(nombre)
+    piso = int(h * 0.80)
+    if nombre == "aula":
+        s.fill((226, 232, 240))
+        pygame.draw.rect(s, (52, 92, 72), (w * 0.30, h * 0.10, w * 0.40, h * 0.42), border_radius=8)
+        pygame.draw.rect(s, (142, 110, 80), (w * 0.30, h * 0.10, w * 0.40, h * 0.42), 6, border_radius=8)
+        for k in range(3):
+            pygame.draw.line(s, (200, 220, 205), (w * 0.34, h * (0.22 + k * 0.08)),
+                             (w * (0.52 + 0.06 * (k % 2)), h * (0.22 + k * 0.08)), 3)
+        pygame.draw.circle(s, (250, 250, 252), (int(w * 0.88), int(h * 0.22)), int(h * 0.09))
+        pygame.draw.circle(s, (60, 66, 80), (int(w * 0.88), int(h * 0.22)), int(h * 0.09), 3)
+        pygame.draw.line(s, (60, 66, 80), (w * 0.88, h * 0.22), (w * 0.88, h * 0.16), 3)
+        pygame.draw.line(s, (60, 66, 80), (w * 0.88, h * 0.22), (w * 0.915, h * 0.22), 3)
+        color_piso = (198, 176, 150)
+    elif nombre == "biblioteca":
+        s.fill((236, 226, 210))
+        for k in range(4):
+            x = int(w * (0.04 + k * 0.25))
+            pygame.draw.rect(s, (150, 112, 80), (x, h * 0.08, w * 0.19, piso - h * 0.08))
+            for f in range(3):
+                y = int(h * 0.12 + f * (piso - h * 0.12) / 3)
+                _libros(s, x + 6, y, int(w * 0.19) - 12, int((piso - h * 0.12) / 3) - 10, rnd)
+                pygame.draw.rect(s, (120, 88, 62), (x, y + int((piso - h * 0.12) / 3) - 8, w * 0.19, 6))
+        color_piso = (172, 140, 108)
+    elif nombre == "laboratorio":
+        s.fill((222, 233, 240))
+        for k in range(5):
+            x = int(w * (0.06 + k * 0.19))
+            pygame.draw.rect(s, (52, 58, 74), (x, h * 0.28, w * 0.13, h * 0.20), border_radius=6)
+            pygame.draw.rect(s, (88, 150, 220), (x + 6, h * 0.28 + 6, w * 0.13 - 12, h * 0.20 - 12), border_radius=3)
+            pygame.draw.rect(s, (52, 58, 74), (x + w * 0.055, h * 0.48, w * 0.02, h * 0.06))
+        pygame.draw.rect(s, (186, 196, 210), (0, h * 0.54, w, h * 0.06))
+        color_piso = (192, 198, 208)
+    elif nombre == "cafeteria":
+        s.fill((244, 228, 210))
+        pygame.draw.rect(s, (176, 214, 240), (w * 0.08, h * 0.10, w * 0.46, h * 0.44), border_radius=8)
+        for k in range(4):
+            pygame.draw.circle(s, (110, 170, 110), (int(w * (0.14 + k * 0.11)), int(h * 0.50)), int(h * 0.09))
+        pygame.draw.rect(s, (250, 250, 252), (w * 0.08, h * 0.10, w * 0.46, h * 0.44), 6, border_radius=8)
+        pygame.draw.line(s, (250, 250, 252), (w * 0.31, h * 0.10), (w * 0.31, h * 0.54), 5)
+        pygame.draw.rect(s, (60, 54, 52), (w * 0.64, h * 0.12, w * 0.24, h * 0.30), border_radius=6)
+        for k in range(4):
+            pygame.draw.line(s, (230, 220, 200), (w * 0.67, h * (0.18 + k * 0.06)), (w * 0.82, h * (0.18 + k * 0.06)), 2)
+        for k in range(3):
+            x = int(w * (0.62 + k * 0.12))
+            pygame.draw.line(s, (90, 80, 70), (x, 0), (x, h * 0.05), 2)
+        color_piso = (204, 172, 142)
+    elif nombre == "videollamada":
+        s.fill((34, 44, 70))
+        pygame.draw.rect(s, (58, 72, 108), (w * 0.03, h * 0.06, w * 0.94, piso - h * 0.06 + 4), border_radius=14)
+        for k in range(4):
+            r = pygame.Rect(w * (0.05 + k * 0.235), h * 0.12, w * 0.215, h * 0.24)
+            pygame.draw.rect(s, (82, 98, 140), r, border_radius=10)
+            pygame.draw.circle(s, (110, 126, 168), r.center, int(h * 0.06))
+        pygame.draw.circle(s, (220, 66, 66), (int(w * 0.92), int(h * 0.10)), 6)
+        color_piso = (44, 56, 88)
+    elif nombre == "casa_noche":
+        s.fill((48, 54, 88))
+        pygame.draw.rect(s, (22, 28, 56), (w * 0.62, h * 0.10, w * 0.28, h * 0.40), border_radius=6)
+        for _ in range(16):
+            pygame.draw.circle(s, (230, 230, 255), (rnd.randint(int(w * 0.63), int(w * 0.89)),
+                                                    rnd.randint(int(h * 0.12), int(h * 0.48))), 1)
+        pygame.draw.circle(s, (250, 240, 200), (int(w * 0.83), int(h * 0.20)), int(h * 0.05))
+        pygame.draw.circle(s, (22, 28, 56), (int(w * 0.845), int(h * 0.19)), int(h * 0.045))
+        pygame.draw.rect(s, (230, 230, 240), (w * 0.62, h * 0.10, w * 0.28, h * 0.40), 5, border_radius=6)
+        luz = pygame.Surface((w, h), pygame.SRCALPHA)
+        pygame.draw.circle(luz, (255, 220, 140, 40), (int(w * 0.12), int(h * 0.40)), int(h * 0.38))
+        s.blit(luz, (0, 0))
+        pygame.draw.polygon(s, (240, 200, 90), [(w * 0.10, h * 0.28), (w * 0.14, h * 0.28), (w * 0.155, h * 0.36), (w * 0.085, h * 0.36)])
+        pygame.draw.line(s, (180, 180, 190), (w * 0.12, h * 0.36), (w * 0.12, h * 0.56), 4)
+        color_piso = (72, 62, 76)
+    else:  # sala de reuniones
+        s.fill((230, 234, 244))
+        pygame.draw.rect(s, (252, 252, 254), (w * 0.24, h * 0.10, w * 0.52, h * 0.40), border_radius=8)
+        pygame.draw.rect(s, (170, 178, 196), (w * 0.24, h * 0.10, w * 0.52, h * 0.40), 4, border_radius=8)
+        notas = [(255, 214, 90), (140, 210, 240), (250, 160, 170), (170, 230, 160)]
+        for k in range(8):
+            x = w * (0.27 + (k % 4) * 0.12)
+            y = h * (0.15 + (k // 4) * 0.16)
+            pygame.draw.rect(s, notas[k % 4], (x, y, w * 0.08, h * 0.12), border_radius=3)
+        pygame.draw.ellipse(s, (70, 140, 90), (w * 0.88, h * 0.34, w * 0.08, h * 0.22))
+        pygame.draw.rect(s, (170, 110, 80), (w * 0.895, h * 0.52, w * 0.05, h * 0.10), border_radius=4)
+        color_piso = (188, 194, 210)
+    pygame.draw.rect(s, color_piso, (0, piso, w, h - piso))
+    pygame.draw.line(s, oscurecer(color_piso, 0.15), (0, piso), (w, piso), 3)
+    return s
+
+
+def lugar(surf, rect, nombre, radio=18):
+    """Dibuja el escenario 'nombre' dentro de rect, con esquinas redondeadas."""
+    rect = pygame.Rect(rect)
+    clave = ("lugar", nombre, rect.size, radio)
+    if clave not in _cache_sup:
+        base = _dibujar_lugar(nombre, rect.w, rect.h)
+        mascara = pygame.Surface(rect.size, pygame.SRCALPHA)
+        pygame.draw.rect(mascara, (255, 255, 255, 255), (0, 0, *rect.size), border_radius=radio)
+        final = pygame.Surface(rect.size, pygame.SRCALPHA)
+        final.blit(base, (0, 0))
+        final.blit(mascara, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+        _cache_sup[clave] = final
+    surf.blit(_sombra(rect.w, rect.h, radio), (rect.x - 12, rect.y - 12))
+    surf.blit(_cache_sup[clave], rect.topleft)
+
+
+def calendario(surf, rect, dia, total=30):
+    """Hoja de calendario con el día del proyecto."""
+    rect = pygame.Rect(rect)
+    panel(surf, rect, BLANCO, 12)
+    pygame.draw.rect(surf, PELIGRO, (rect.x, rect.y, rect.w, rect.h * 0.28),
+                     border_top_left_radius=12, border_top_right_radius=12)
+    texto(surf, "DÍA", (rect.centerx, rect.y + rect.h * 0.14), 15, BLANCO, True, "center")
+    texto(surf, str(dia), (rect.centerx, rect.y + rect.h * 0.58), int(rect.h * 0.40), TEXTO, True, "center")
+    texto(surf, f"de {total}", (rect.centerx, rect.bottom - 13), 14, TEXTO_SUAVE, True, "center")
+
+
+def resaltar(surf, rect, t, color=ACENTO):
+    """Marco animado para señalar algo (tutorial)."""
+    k = (math.sin(t * 5) + 1) / 2
+    r = pygame.Rect(rect).inflate(10 + 8 * k, 10 + 8 * k)
+    pygame.draw.rect(surf, color, r, 4, border_radius=16)
+
+
+# ------------------------------------------------------------
+# Logos de las dificultades (forma, color y dibujo distintos)
+#   Aprendiz: círculo verde con un brote (empieza a crecer)
+#   Líder: escudo azul con un rayo (decide con rapidez)
+#   Líder Experto: estrella morada con corona dorada (domina)
+# ------------------------------------------------------------
+
+def _brote(surf, cx, cy, s, color):
+    g = max(2, int(s * 0.12))
+    pygame.draw.line(surf, color, (cx, cy + s * 0.75), (cx, cy - s * 0.1), g)
+    for k in (-1, 1):
+        hoja = [(cx, cy + s * 0.05), (cx + k * s * 0.35, cy - s * 0.45), (cx + k * s * 0.85, cy - s * 0.35),
+                (cx + k * s * 0.55, cy + s * 0.05)]
+        pygame.draw.polygon(surf, color, hoja)
+    pygame.draw.ellipse(surf, color, (cx - s * 0.55, cy + s * 0.62, s * 1.1, s * 0.28))
+
+
+def logo_dificultad(surf, centro, tam, nivel):
+    cx, cy = centro
+    s = tam / 2
+    if nivel == 0:
+        color = (34, 160, 100)
+        pygame.draw.circle(surf, oscurecer(color, 0.25), (int(cx), int(cy + s * 0.06)), int(s * 0.92))
+        pygame.draw.circle(surf, color, (int(cx), int(cy)), int(s * 0.92))
+        pygame.draw.circle(surf, aclarar(color, 0.85), (int(cx), int(cy)), int(s * 0.72))
+        _brote(surf, cx, cy - s * 0.08, s * 0.62, oscurecer(color, 0.1))
+    elif nivel == 1:
+        color = (52, 120, 246)
+        borde = [(cx - s * 0.85, cy - s * 0.8), (cx + s * 0.85, cy - s * 0.8), (cx + s * 0.85, cy + s * 0.1),
+                 (cx, cy + s * 0.95), (cx - s * 0.85, cy + s * 0.1)]
+        pygame.draw.polygon(surf, oscurecer(color, 0.25), [(x, y + s * 0.06) for x, y in borde])
+        pygame.draw.polygon(surf, color, borde)
+        pygame.draw.polygon(surf, aclarar(color, 0.85), [(cx + (x - cx) * 0.78, cy - s * 0.02 + (y - cy) * 0.78)
+                                                         for x, y in borde])
+        icono(surf, "productividad", (cx, cy), s * 1.0, oscurecer(color, 0.1))
+    else:
+        color = (124, 86, 214)
+        estrella(surf, (cx, cy + s * 0.06), s * 1.0, oscurecer(color, 0.25), 8, 0.8)
+        estrella(surf, (cx, cy), s * 1.0, color, 8, 0.8)
+        pygame.draw.circle(surf, aclarar(color, 0.85), (int(cx), int(cy)), int(s * 0.62))
+        icono(surf, "liderazgo", (cx, cy + s * 0.04), s * 0.82, (222, 168, 30))
+    for k in range(nivel + 1):
+        x = cx + (k - nivel / 2) * s * 0.42
+        estrella(surf, (x, cy - s * 1.18), s * 0.17, ACENTO)
